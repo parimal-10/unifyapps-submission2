@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Info Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1a1a1a;
+            background-color: #fafafa;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #666;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #999;
+        }
+
+        .gender-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .gender-option {
+            flex: 1;
+        }
+
+        .gender-option input[type="radio"] {
+            display: none;
+        }
+
+        .gender-option label {
+            display: block;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            background-color: #fafafa;
+            transition: all 0.3s;
+            margin-bottom: 0;
+        }
+
+        .gender-option input[type="radio"]:checked + label {
+            background-color: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-btn {
+            background-color: white;
+            color: #1a1a1a;
+            border: 1px solid #e0e0e0;
+        }
+
+        .reset-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .submit-btn {
+            background-color: #1a1a1a;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background-color: #333;
+        }
+
+        #result {
+            margin-top: 32px;
+        }
+
+        #result h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+
+        table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        table td {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .gender-group {
+                flex-direction: column;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                max-width: 700px;
+                padding: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Personal Info</h1>
+        <p class="subtitle">Update your personal details here</p>
+        
+        <form id="myForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Your email address" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" placeholder="Your age" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Phone no.</label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="Your phone no." pattern="[0-9+\-\s()]+" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                    <option value="">Your country</option>
+                    <option value="India">India</option>
+                    <option value="USA">USA</option>
+                    <option value="Japan">Japan</option>
+                    <option value="China">China</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="gender-group">
+                    <div class="gender-option">
+                        <input type="radio" id="male" name="gender" value="Male" required>
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="gender-option">
+                        <input type="radio" id="female" name="gender" value="Female">
+                        <label for="female">Female</label>
+                    </div>
+                    <div class="gender-option">
+                        <input type="radio" id="other" name="gender" value="Other">
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="techstack">Tech Stack</label>
+                <select id="techstack" name="techstack" required>
+                    <option value="">Your tech stack</option>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                    <option value="JS">JS</option>
+                    <option value="React">React</option>
+                    <option value="React Native">React Native</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" placeholder="Your address" required></textarea>
+            </div>
+        </form>
+
+        <div class="button-group">
+            <button type="button" class="reset-btn" onclick="resetForm()">Reset</button>
+            <button type="button" class="submit-btn" onclick="submitForm()">Submit</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function resetForm() {
+            document.getElementById('myForm').reset();
+            document.getElementById('result').innerHTML = '';
+        }
+
+        function submitForm() {
+            var name = document.getElementById('name').value.trim();
+            var age = document.getElementById('age').value.trim();
+            var gender = document.querySelector('input[name="gender"]:checked');
+            var country = document.getElementById('country').value;
+            var techstack = document.getElementById('techstack').value;
+            var address = document.getElementById('address').value.trim();
+            var telephone = document.getElementById('telephone').value.trim();
+            var email = document.getElementById('email').value.trim();
+
+            if (!name) {
+                alert('Please enter your name');
+                return;
+            }
+
+            if (!age || isNaN(age) || age <= 0) {
+                alert('Please enter a valid age');
+                return;
+            }
+
+            if (!gender) {
+                alert('Please select a gender');
+                return;
+            }
+
+            if (!country) {
+                alert('Please select a country');
+                return;
+            }
+
+            if (!techstack) {
+                alert('Please select a tech stack');
+                return;
+            }
+
+            if (!address) {
+                alert('Please enter your address');
+                return;
+            }
+
+            if (!telephone || !telephone.match(/[0-9+\-\s()]+/)) {
+                alert('Please enter a valid telephone number');
+                return;
+            }
+
+            if (!email || !email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            var resultHTML = '<h3>Form Data</h3>';
+            resultHTML += '<table>';
+            resultHTML += '<tr><th>Field</th><th>Value</th></tr>';
+            resultHTML += '<tr><td>Name</td><td>' + name + '</td></tr>';
+            resultHTML += '<tr><td>Email</td><td>' + email + '</td></tr>';
+            resultHTML += '<tr><td>Age</td><td>' + age + '</td></tr>';
+            resultHTML += '<tr><td>Phone no.</td><td>' + telephone + '</td></tr>';
+            resultHTML += '<tr><td>Country</td><td>' + country + '</td></tr>';
+            resultHTML += '<tr><td>Gender</td><td>' + gender.value + '</td></tr>';
+            resultHTML += '<tr><td>Tech Stack</td><td>' + techstack + '</td></tr>';
+            resultHTML += '<tr><td>Address</td><td>' + address.replace(/\n/g, '<br>') + '</td></tr>';
+            resultHTML += '</table>';
+
+            document.getElementById('result').innerHTML = resultHTML;
+        }
+    </script>
+</body>
+</html>
